@@ -1,0 +1,166 @@
+Below is a **clear, step-by-step guide + lab exercise** to install a **Graphical Desktop Environment (GUI)** on **Ubuntu 24.04 Server**. This is suitable for **training, labs, and real systems**.
+
+---
+
+# 🖥️ Install Graphical Environment (GUI) on Ubuntu 24.04 Server
+
+Ubuntu Server comes **without GUI by default**. We will install one using **tasksel / apt**.
+
+---
+
+## 1️⃣ Check Ubuntu Version
+
+```bash
+lsb_release -a
+```
+
+Expected:
+
+```
+Ubuntu 24.04 LTS
+```
+
+---
+
+## 2️⃣ Update System (Mandatory)
+
+```bash
+sudo apt update && sudo apt upgrade -y
+```
+
+---
+
+## 3️⃣ Install GUI – Recommended Options
+
+### 🔹 Option A: Minimal GNOME (Recommended)
+
+Best balance between usability and performance.
+
+```bash
+sudo apt install ubuntu-desktop-minimal -y
+```
+
+---
+
+### 🔹 Option B: Full Ubuntu Desktop (Heavy)
+
+```bash
+sudo apt install ubuntu-desktop -y
+```
+
+---
+
+### 🔹 Option C: Lightweight Desktop (Server Friendly)
+
+#### XFCE (Very Lightweight)
+
+```bash
+sudo apt install xfce4 xfce4-goodies -y
+```
+
+#### MATE
+
+```bash
+sudo apt install ubuntu-mate-desktop -y
+```
+
+---
+
+## 4️⃣ Install Display Manager
+
+If not installed automatically:
+
+```bash
+sudo apt install gdm3 -y
+```
+
+During install, select **gdm3** when prompted.
+
+---
+
+## 5️⃣ Enable GUI at Boot
+
+```bash
+sudo systemctl set-default graphical.target
+```
+
+---
+
+## 6️⃣ Reboot System
+
+```bash
+sudo reboot
+```
+
+---
+
+## 7️⃣ Verify GUI Installation
+
+After reboot:
+
+* Login screen appears
+* Choose desktop session if multiple installed
+* GUI starts successfully 🎉
+
+---
+
+## 8️⃣ Start GUI Manually (Optional)
+
+If system boots to terminal:
+
+```bash
+startx
+```
+
+---
+
+## 9️⃣ Remote GUI Access (Optional for Server)
+
+### Install XRDP
+
+```bash
+sudo apt install xrdp -y
+sudo systemctl enable xrdp
+sudo systemctl start xrdp
+```
+
+Allow port:
+
+```bash
+sudo ufw allow 3389
+```
+
+---
+
+## 🔟 Remove GUI (Rollback)
+
+```bash
+sudo apt remove ubuntu-desktop* gdm3 -y
+sudo systemctl set-default multi-user.target
+sudo reboot
+```
+
+---
+
+## 🧠 Best Practices (Trainer Notes)
+
+✔ Use **XFCE** for low-memory servers
+✔ Avoid full desktop on production servers
+✔ GUI is best for **training & troubleshooting**
+✔ Prefer SSH for real production use
+
+---
+
+## ❓ Common Issues & Fixes
+
+### GUI Not Starting
+
+```bash
+sudo systemctl restart gdm3
+```
+
+### Black Screen After Login
+
+```bash
+sudo apt install --reinstall gdm3 ubuntu-desktop
+```
